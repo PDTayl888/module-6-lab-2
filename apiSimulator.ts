@@ -1,4 +1,22 @@
-export const fetchProductCatalog = () => {
+interface Product {
+    id: number;
+    name: string;
+    price: number;
+}
+
+export interface Review {
+    id: number;
+    content: string;
+    rating: number;
+}
+
+export interface SalesReport {
+    totalSales: number;
+    unitsSold: number;
+    averagePrice: number;
+}
+
+export const fetchProductCatalog = (): Promise<Product[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             try {
@@ -18,15 +36,14 @@ export const fetchProductCatalog = () => {
 };
 
 
-export const fetchProductReviews = () => {
+export const fetchProductReviews = (): Promise<Review[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             try {
-                const reviews = [
+                const reviews: Review[] = [
                     { id: 1, content: "good review", rating: 5 },
                     { id: 1, content: "bad review", rating: 1 },
                 ];
-                const currentId = reviews[0].id;
                 if (Math.random() < 0.8) {
                     resolve(reviews);
                 } else {
@@ -39,10 +56,10 @@ export const fetchProductReviews = () => {
     });
 };
 
-export const fetchSalesReport = () => {
+export const fetchSalesReport = (): Promise<SalesReport> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            const salesReport = { totalSales: 500, unitsSold: 5, averagePrice: 100 };
+            const salesReport: SalesReport = { totalSales: 500, unitsSold: 5, averagePrice: 100 };
             if (Math.random() < 0.8) {
                 resolve(salesReport);
             } else {
