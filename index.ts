@@ -1,10 +1,10 @@
-import { fetchProductCatalog, fetchProductReviews, fetchSalesReport, NetworkError, DataError, Product, Review, SalesReport } from "./apiSimulator";
+import { fetchProductCatalog, fetchProductReviews, fetchSalesReport, NetworkError, DataError, type Product, type Review, type SalesReport } from "./apiSimulator.js";
 
 const handleApiCalls = (): void =>{
     fetchProductCatalog()
     .then((products) => {
         console.log('catalog: ', products);
-        return fetchProductReviews(products[0].id);
+        return fetchProductReviews(products[0]!.id);
     })
     .then((reviews) => {
         console.log("Reviews for first product:", reviews);
