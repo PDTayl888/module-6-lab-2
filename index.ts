@@ -17,3 +17,5 @@ const handleApiCalls = (): void =>{
         console.log("FINISHED");
     });
 }
+
+handleApiCalls();
