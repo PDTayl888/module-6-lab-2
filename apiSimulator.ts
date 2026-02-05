@@ -1,4 +1,4 @@
-interface Product {
+export interface Product {
     id: number;
     name: string;
     price: number;
@@ -15,6 +15,22 @@ export interface SalesReport {
     unitsSold: number;
     averagePrice: number;
 }
+
+export class NetworkError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "NETWORK ERROR";
+  }
+}
+
+export class DataError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "DATA ERROR";
+  }
+}
+
+
 
 export const fetchProductCatalog = (): Promise<Product[]> => {
     return new Promise((resolve, reject) => {
@@ -36,7 +52,7 @@ export const fetchProductCatalog = (): Promise<Product[]> => {
 };
 
 
-export const fetchProductReviews = (): Promise<Review[]> => {
+export const fetchProductReviews = (id: number): Promise<Review[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             try {
@@ -65,6 +81,6 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
             } else {
                 reject("Failed to fetch sales report");
             }
-        }, 1000);
+        }, 1500);
     });
 };
